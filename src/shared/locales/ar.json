@@ -1,7 +1,6 @@
 {
   "app": {
     "name": "برنامج تحسين وتحويل الصور من تكويد",
-    "nameShort": "تكويد للصور",
     "tagline": "ضاغط ومحول الصور الاحترافي",
     "companyName": "تكويد",
     "companyFullName": "شركة تكويد للحلول التقنية",
@@ -189,6 +188,9 @@
     "back": "رجوع"
   },
   "window": {
+    "batchInProgress": "توجد دفعة قيد المعالجة.",
+    "keepProcessing": "متابعة المعالجة",
+    "cancelAndQuit": "إلغاء الدفعة والخروج",
     "minimize": "تصغير",
     "maximize": "تكبير",
     "restore": "استعادة حجم النافذة"

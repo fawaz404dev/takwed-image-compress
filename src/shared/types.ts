@@ -62,12 +62,9 @@ export interface ProcessResult {
 }
 
 export interface CompanyInfo {
-  name: string;
-  nameAr: string;
   website: string;
   email: string;
   phone: string;
-  address: string;
 }
 
 declare global {

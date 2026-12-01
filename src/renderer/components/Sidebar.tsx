@@ -45,7 +45,7 @@ const Sidebar = ({ viewMode, imageCount, selectedCount, onBackToSelection }: Sid
         </div>
       </div>
 
-      {/* Steps - بدون خطوط جانبية نهائياً */}
+      {/* Batch steps */}
       <div className="space-y-3 mb-6">
         {steps.map((step, index) => {
           const StepIcon = step.icon;
@@ -59,8 +59,6 @@ const Sidebar = ({ viewMode, imageCount, selectedCount, onBackToSelection }: Sid
               className={`group relative animate-fade-in-up`}
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              {/* بدون Connector Line نهائياً */}
-
               <div aria-current={isActive ? 'step' : undefined}
                 className={`relative flex items-start gap-4 p-4 rounded-2xl transition-all ${
                   isActive

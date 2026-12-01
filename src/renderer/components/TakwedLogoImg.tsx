@@ -23,10 +23,10 @@ const TakwedLogoImg = ({ isDark = false, icon = false, className = '', height = 
           className="bg-takwed-gradient rounded-xl flex items-center justify-center shadow-sm"
           style={{ width: height, height }}
         >
-          <span className="text-white font-black" style={{ fontSize: height * 0.5 }}>ت</span>
+          <span className="text-white font-black" style={{ fontSize: height * 0.5 }}>T</span>
         </div>
         <span className={`font-black gradient-text`} style={{ fontSize: height * 0.4 }}>
-          تكويد
+          Takwed
         </span>
       </div>
     );

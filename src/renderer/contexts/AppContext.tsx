@@ -21,7 +21,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     return (localStorage.getItem('theme') as Theme) || 'light';
   });
   const [language, setLanguageState] = useState<Language>(() => {
-    return (localStorage.getItem('language') as Language) || 'ar';
+    return localStorage.getItem('language') === 'ar' ? 'ar' : 'en';
   });
 
   // Calculate if dark mode

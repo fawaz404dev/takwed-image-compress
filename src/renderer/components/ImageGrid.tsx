@@ -76,7 +76,7 @@ export default function ImageGrid({ files, selectedFiles, onSelectionChange }: I
               <Thumbnail file={file} />
               {checked && <FaCheckCircle className="absolute end-2 top-2 rounded-full bg-white text-xl text-sky-800" aria-hidden="true" />}
               <div className="p-3">
-                <bdi className="block truncate text-sm font-semibold" title={file.name}>{file.name}</bdi>
+                <div className="truncate text-sm font-semibold text-gray-800 dark:text-gray-100" title={file.name}><bdi>{file.name}</bdi></div>
                 <div className="mt-1 flex items-center justify-between gap-1 text-xs text-gray-600 dark:text-gray-300">
                   <span className="rounded bg-gray-100 px-1.5 py-0.5 font-semibold uppercase dark:bg-gray-700">{file.format}</span>
                   <bdi>{formatSize(file.size, i18n.language)}</bdi>

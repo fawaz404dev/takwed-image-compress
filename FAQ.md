@@ -1,349 +1,37 @@
-# الأسئلة الشائعة | FAQ
-## Takwed Image Compress
+# Frequently asked questions
 
----
+## Does the app upload my images?
 
-## 📋 عام | General
+Image discovery, previews, and encoding run locally. Contact buttons open the relevant external app or website when selected. A saved JSON report may contain local paths and file names.
 
-### س: ما هو Takwed Image Compress؟
-**ج:** برنامج ويندوز احترافي مجاني لضغط وتحويل صيغ الصور بشكل دفعي (Batch Processing) مع إمكانيات متقدمة مثل إعادة التسمية الذكية وإزالة بيانات EXIF.
+## Which Windows systems are supported?
 
-### س: هل البرنامج مجاني؟
-**ج:** نعم، البرنامج مجاني 100% ومفتوح المصدر تحت ترخيص MIT. لا يوجد نسخة مدفوعة، لا إعلانات، لا قيود.
+The project builds x64 packages for Windows 10 and 11. Check [Releases](https://github.com/fawaz404dev/takwed-image-compress/releases) for Setup and Portable downloads. ARM64, macOS, and Linux packages are outside the current distribution scope.
 
-### س: من طور البرنامج؟
-**ج:** شركة تكويد للحلول التقنية (Takwed Technology Solutions) - شركة مصرية متخصصة في الحلول التقنية.
+## Can the app overwrite my original images?
 
-### س: هل يعمل على Mac أو Linux؟
-**ج:** حالياً متاح لويندوز فقط. نسخ Mac و Linux قد تأتي في المستقبل.
+Outputs receive a different name when the requested destination already exists. This applies when you use the input folder as the output folder too. For a separate set of results, keep **Create subfolders** selected or choose a dedicated output folder.
 
----
+## Why is a picture missing from the list?
 
-## 💻 التثبيت والإعداد | Installation & Setup
+Check the extension against the [format matrix](FEATURES.md#format-matrix) and confirm the image sits directly inside the selected folder. If an image appears with an unavailable preview, the file may be damaged or its contents may differ from its extension.
 
-### س: ما هي متطلبات التشغيل؟
-**ج:**
-- Windows 10 أو أحدث (64-bit)
-- 4 GB RAM (يُنصح بـ 8 GB)
-- 600 MiB مساحة متاحة للتطبيق، إضافة إلى مساحة الصور والمخرجات
-- معالج حديث
+## Why was a file skipped?
 
-### س: كيف أثبت البرنامج؟
-**ج:**
-1. افتح `Takwed-Image-Compress-Setup-1.0.1.exe`
-2. شغّل الملف
-3. اتبع خطوات التثبيت
-4. انتظر حتى ينتهي
-5. افتح من سطح المكتب
+Convert Only can skip a file already in the target format when there are no other edits to apply. Compress Only can skip a file when re-encoding does not reduce its size. The results page shows the reason.
 
-### س: هل يحتاج صلاحيات مدير النظام؟
-**ج:** فقط عند التثبيت. بعد ذلك يعمل بصلاحيات المستخدم العادية.
+## Why did my output grow?
 
-### س: هل يمكن استخدامه بدون إنترنت؟
-**ج:** نعم، تماماً! البرنامج يعمل بدون إنترنت 100%.
+A format change or a higher quality setting can produce a larger file. PNG preserves image data through lossless encoding, so a PNG converted from a small JPEG can grow. Compare the final sizes shown in the results.
 
----
+## Can I preserve animation or TIFF pages?
 
-## 🖼️ الصيغ المدعومة | Supported Formats
+Use WebP for an animated GIF or WebP conversion. Use Compress Only for multipage TIFF. The app reports an error when the destination cannot retain the frames or pages.
 
-### س: ما هي الصيغ المدعومة؟
-**ج:**
-- **الإدخال**: JPG/JPEG وPNG وWebP وAVIF وGIF وTIFF/TIF
-- **التحويل**: JPG وPNG وWebP وAVIF. يمكن ضغط GIF وTIFF بصيغتهما الأصلية
-- المزيد قد يُضاف لاحقاً
+## What should I do if a batch fails?
 
-### س: هل يدعم صور RAW؟
-**ج:** لا، حالياً لا يدعم RAW. لكنها في خططنا المستقبلية.
+Check that the input and output folders are still available, then check write permissions and free space. Use **Retry failed files** after resolving the issue. If it continues, [open an issue](https://github.com/fawaz404dev/takwed-image-compress/issues) with the app version, Windows version, operation, format, and a shareable sample if available.
 
-### س: أيهما أفضل WebP أم AVIF؟
-**ج:**
-- **WebP**: دعم واسع، سريع، ضغط جيد (مُنصح به)
-- **AVIF**: ضغط أفضل، أحدث، لكن أبطأ وأقل دعماً
+## Which languages and themes are available?
 
-للويب حالياً: WebP هو الأفضل. ⭐
-
-### س: لماذا PNG أكبر من JPG؟
-**ج:** PNG بدون فقدان (Lossless)، JPG مع فقدان (Lossy). استخدم:
-- **PNG**: للشفافية، الشعارات، الرسومات
-- **JPG**: للصور الفوتوغرافية
-
----
-
-## ⚙️ الاستخدام | Usage
-
-### س: كم صورة يمكن معالجتها دفعة واحدة؟
-**ج:** لا يوجد حد نظرياً. لكن للأداء الأمثل:
-- **الموصى به**: 500-1000 صورة
-- **الحد الأقصى المختبر**: 10,000 صورة
-
-### س: كم من الوقت تستغرق المعالجة؟
-**ج:** يعتمد على:
-- عدد الصور
-- حجم الصور
-- الصيغة المطلوبة
-- مواصفات الجهاز
-
-**متوسط**: 100 صورة في 30-60 ثانية.
-
-### س: هل البرنامج يعدل الصور الأصلية؟
-**ج:** لا، أبداً! البرنامج ينشئ نسخاً جديدة ويترك الأصول كما هي تماماً. ✅
-
-### س: ما هو أفضل إعداد للجودة؟
-**ج:**
-- **للويب**: 70-80% (توازن مثالي)
-- **للطباعة**: 90-95%
-- **للمشاركة**: 60-70%
-- **الصور المصغرة**: 40-50%
-
-**الموصى به**: 80% ⭐
-
----
-
-## 🔄 إعادة التسمية | Renaming
-
-### س: كيف تعمل إعادة التسمية؟
-**ج:** 4 أنماط:
-1. **الاحتفاظ بالأصلي**: photo.jpg → photo.webp
-2. **UUID**: صورة عشوائية فريدة
-3. **بادئة + ترقيم**: image_0001, image_0002
-4. **تاريخ + ترقيم**: 20241123_0001
-
-### س: هل يمكن استرجاع الأسماء الأصلية؟
-**ج:** إذا اخترت "الاحتفاظ بالأصلي"، نعم. غير ذلك، الأسماء الأصلية تُحفظ في الملفات الأصلية (التي لا تُمس).
-
-### س: لماذا بعض الأحرف تختفي من الاسم؟
-**ج:** لتجنب مشاكل نظام الملفات، نزيل الأحرف الخاصة مثل: `< > : " / \ | ? *`
-
----
-
-## 📊 النتائج والإحصائيات | Results & Stats
-
-### س: ما معنى "صور متخطاة"؟
-**ج:** صور لم تُعالج لأسباب:
-- بالصيغة المطلوبة ومحسّنة
-- أصغر من حجم معين
-- تالفة
-- غير مدعومة
-
-### س: كم يوفر البرنامج من المساحة؟
-**ج:** متوسط **40-60%** من الحجم الأصلي، لكن يعتمد على:
-- نوع الصور
-- الصيغة المطلوبة
-- مستوى الجودة
-
-**مثال**: 100 MB → 40-50 MB
-
-### س: هل الجودة تتأثر؟
-**ج:** بمستوى 80%، الفرق **غير ملحوظ** للعين البشرية. 👍
-
----
-
-## 🛡️ الأمان والخصوصية | Security & Privacy
-
-### س: هل بياناتي آمنة؟
-**ج:** نعم! البرنامج:
-- ✅ يعمل محلياً (offline)
-- ✅ لا يرسل أي بيانات
-- ✅ لا يتصل بالإنترنت
-- ✅ مفتوح المصدر (يمكن مراجعة الكود)
-
-### س: ما هي بيانات EXIF؟
-**ج:** بيانات وصفية مخفية في الصورة تحتوي على:
-- الموقع (GPS)
-- التاريخ والوقت
-- الكاميرا المستخدمة
-- الإعدادات
-
-### س: متى أحتاج إزالة EXIF؟
-**ج:**
-- 👍 عند المشاركة على الإنترنت (الخصوصية)
-- 👍 لتقليل حجم الملف قليلاً
-- 👎 عند الأرشفة (تفقد المعلومات)
-
----
-
-## 🐛 المشاكل الشائعة | Common Issues
-
-### س: البرنامج لا يفتح
-**ج:** جرب:
-1. أعد تشغيل الكمبيوتر
-2. تأكد من Windows 10 أو أحدث
-3. أعد تثبيت البرنامج
-4. تواصل معنا: info@takwed.net
-
-### س: الصور لا تظهر
-**ج:**
-- تأكد من الصيغ المدعومة
-- تحقق من صلاحيات الوصول للمجلد
-- جرب مجلد آخر
-
-### س: "خطأ: لا توجد مساحة كافية"
-**ج:**
-- احذف ملفات غير ضرورية
-- استخدم قرص آخر
-- قلل عدد الصور المعالجة
-
-### س: المعالجة بطيئة جداً
-**ج:**
-- أغلق البرامج الأخرى
-- عالج كميات أقل
-- جرب صيغة أسرع (JPG/WebP)
-
-### س: "خطأ: تم رفض الوصول"
-**ج:**
-- شغّل البرنامج كمدير
-- تحقق من صلاحيات المجلد
-- جرب مجلد في C:\Users\
-
----
-
-## 💡 نصائح وحيل | Tips & Tricks
-
-### س: كيف أحصل على أفضل ضغط؟
-**ج:**
-1. اختر "ضغط + تحويل"
-2. الصيغة: WebP أو AVIF
-3. الجودة: 75-80%
-4. أزل EXIF
-
-### س: أيهما أسرع في المعالجة؟
-**ج:** من الأسرع للأبطأ:
-1. JPG (الأسرع) ⚡
-2. PNG
-3. WebP
-4. AVIF (الأبطأ لكن أفضل ضغط)
-
-### س: كيف أنظم صوري بشكل أفضل؟
-**ج:**
-- استخدم "تاريخ + ترقيم" للأرشفة
-- استخدم "بادئة + ترقيم" للمشاريع
-- فعّل "المجلدات الفرعية"
-
----
-
-## 🚀 الميزات المستقبلية | Future Features
-
-### س: متى ستضاف ميزة X؟
-**ج:** خريطة الطريق:
-- **قريباً**: Resize, Crop, معاينة قبل/بعد
-- **قريب**: Watermark, فلاتر
-- **بعيد**: AI upscaling, معالجة فيديو
-
-### س: هل يمكنني اقتراح ميزة؟
-**ج:** نعم! نرحب بالاقتراحات:
-- 📧 info@takwed.net
-- 🐛 GitHub Issues
-- 💬 صفحة الفيسبوك
-
-### س: هل ستكون الميزات الجديدة مجانية؟
-**ج:** معظمها نعم! قد تكون بعض الميزات المتقدمة جداً (AI) مدفوعة.
-
----
-
-## 🤝 المساهمة | Contributing
-
-### س: كيف أساهم في المشروع؟
-**ج:**
-- 💻 كود (GitHub)
-- 📝 توثيق
-- 🐛 الإبلاغ عن أخطاء
-- 🌍 ترجمة
-- ⭐ نجمة على GitHub
-
-### س: أين الكود المصدري؟
-**ج:** على GitHub (سيُنشر قريباً)
-
----
-
-## 📞 الدعم | Support
-
-### س: كيف أحصل على مساعدة؟
-**ج:**
-1. اقرأ [دليل المستخدم](USER_GUIDE.md)
-2. راجع هذا الملف (FAQ)
-3. تواصل معنا:
-   - 📧 info@takwed.net
-   - 📱 +201111933193
-   - 🌐 www.takwed.net
-
-### س: متى يتم الرد على الاستفسارات؟
-**ج:** عادة خلال 24-48 ساعة (أيام العمل).
-
-### س: هل يوجد دعم فني مدفوع؟
-**ج:** للشركات، نعم. للأفراد، الدعم مجاني.
-
----
-
-## 🎓 التعليم | Learning
-
-### س: أين أتعلم المزيد عن ضغط الصور؟
-**ج:** موارد مفيدة:
-- [Google: Image Optimization](https://developers.google.com/speed/docs/insights/OptimizeImages)
-- [MDN: Image file type](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types)
-- مدونتنا (قريباً)
-
-### س: أين أتعلم Sharp (محرك المعالجة)؟
-**ج:** [sharp.pixelplumbing.com](https://sharp.pixelplumbing.com/)
-
----
-
-## 🏢 للأعمال | For Business
-
-### س: هل يمكن استخدامه تجارياً؟
-**ج:** نعم! الترخيص (MIT) يسمح بالاستخدام التجاري مجاناً.
-
-### س: هل يوجد نسخة للشركات؟
-**ج:** حالياً لا. لكن متوفر:
-- دعم فني مخصص
-- تخصيص حسب الطلب
-- API (قريباً)
-
-### س: هل يمكن دمجه في سير العمل لدينا؟
-**ج:** نعم، عبر:
-- CLI (قريباً)
-- API (قريباً)
-- Automation scripts
-
----
-
-## 🌍 اللغة | Language
-
-### س: هل يدعم لغات أخرى؟
-**ج:** حالياً عربي فقط. لغات أخرى قريباً:
-- English (أولوية عالية)
-- Français
-- Deutsch
-
-### س: كيف أساهم في الترجمة؟
-**ج:** تواصل معنا: info@takwed.net
-
----
-
-## 💰 التبرع | Donation
-
-### س: كيف أدعم المشروع؟
-**ج:**
-- ⭐ نجمة على GitHub
-- 📢 انشر عن البرنامج
-- 💬 اكتب مراجعة
-- 💻 ساهم في الكود
-- 💰 تبرع (قريباً)
-
----
-
-<div align="center">
-
-**لم تجد إجابة لسؤالك؟**
-
-تواصل معنا: **info@takwed.net**
-
----
-
-**شركة تكويد للحلول التقنية**  
-Takwed Technology Solutions
-
-[www.takwed.net](https://www.takwed.net)
-
-صُنع بـ ❤️ في مصر 🇪🇬
-
-</div>
+English and Arabic are available in **Settings**, along with light, dark, and system themes. English is used for a new profile. You can contribute translation fixes through the [contributing guide](CONTRIBUTING.md).

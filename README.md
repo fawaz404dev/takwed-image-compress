@@ -1,187 +1,69 @@
-# Takwed Image Compress
-
 <div align="center">
+  <img src="assets/icon-128.png" width="96" height="96" alt="Takwed Image Compress app icon">
 
-![Takwed Logo](assets/logo.png)
+  <h1>Takwed Image Compress</h1>
 
-**ضاغط ومحول الصور الاحترافي**
+  <p><strong>Batch image compression and conversion for Windows.</strong><br>Choose a folder, process your images locally, and review every output.</p>
 
-برنامج ويندوز احترافي لضغط وتحويل صيغ الصور بشكل دفعي مع إمكانيات متقدمة
+  <p>
+    <a href="https://github.com/fawaz404dev/takwed-image-compress/actions/workflows/ci.yml"><img alt="Windows CI" src="https://github.com/fawaz404dev/takwed-image-compress/actions/workflows/ci.yml/badge.svg"></a>
+    <a href="https://github.com/fawaz404dev/takwed-image-compress/releases"><img alt="Windows x64 downloads" src="https://img.shields.io/badge/Windows-x64-0078D4"></a>
+    <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2E7D32"></a>
+  </p>
 
----
-
-**تطوير:** [شركة تكويد للحلول التقنية](https://www.takwed.net)
-
-[![Website](https://img.shields.io/badge/Website-takwed.net-blue)](https://www.takwed.net)
-[![Email](https://img.shields.io/badge/Email-info%40takwed.net-green)](mailto:info@takwed.net)
-[![Phone](https://img.shields.io/badge/Phone-%2B201111933193-orange)](tel:+201111933193)
-
+  <p><a href="https://github.com/fawaz404dev/takwed-image-compress/releases"><strong>Releases</strong></a> · <a href="USER_GUIDE.md">User guide</a> · <a href="FEATURES.md">Format support</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 </div>
 
----
+![Takwed Image Compress showing a folder of selected images and their previews in the Windows app](docs/images/batch-selection.webp)
 
-## ✨ المميزات الرئيسية
+## What it does
 
-### 🖼️ معالجة دفعية قوية
-- معالجة مئات الصور في وقت واحد
-- الإدخال: **JPG/JPEG وPNG وWebP وAVIF وGIF وTIFF/TIF**
-- معاينة الصور قبل المعالجة
-- تحديد انتقائي للصور المراد معالجتها
+- **Compress, convert, or do both.** Keep each file's format in Compress Only, or choose JPEG, PNG, WebP, or AVIF as the conversion target.
+- **Prepare a batch for delivery.** Resize to maximum dimensions, remove metadata including EXIF and location, and keep names or use a prefix, date, or UUID.
+- **Protect the source files.** Outputs use unique names when a destination already exists, including when you save back to the input folder.
+- **See what happened.** Follow progress, cancel a run, open the output folder, retry failed files, or export a JSON report with file names and sizes.
+- **Work offline.** Image processing runs on your computer with Sharp. The app includes English and Arabic with light, dark, and system themes.
 
-### 🔄 خيارات معالجة متقدمة
-- **ضغط الصور**: محاولة تقليل الحجم مع الاحتفاظ بصيغة المصدر
-- **تحويل الصيغة**: تحويل إلى JPG أو PNG أو WebP أو AVIF
-- **ضغط + تحويل**: الحصول على أفضل النتائج
-- التحكم الدقيق في مستوى الجودة (10% - 100%)
+## Get the app
 
-### 📝 إعادة تسمية ذكية
-- **الاحتفاظ بالاسم الأصلي**
-- **أسماء عشوائية (UUID)**: لضمان عدم التكرار
-- **بادئة + ترقيم**: `image_0001.webp`, `image_0002.webp`
-- **تاريخ + ترقيم**: `20261123_0001.webp`
+Use Windows 10 or 11 on x64. When a binary release is available, choose **Setup** for a guided install with shortcuts or **Portable** for a standalone download. See [GitHub Releases](https://github.com/fawaz404dev/takwed-image-compress/releases). If no binary is listed yet, build it from source below.
 
-### 📊 تقارير وإحصائيات شاملة
-- الحجم الأصلي vs الحجم الجديد
-- نسبة الضغط التفصيلية
-- المساحة الموفرة
-- قائمة بالملفات المعالجة والمتخطاة
-- الوقت المستغرق
+Select **Browse Folders**, choose the images you want, and select **Start Processing** to configure the batch. See the [user guide](USER_GUIDE.md) for output options and what counts as skipped.
 
-### 🗂️ إدارة ملفات ذكية
-- اختيار مجلد إخراج مخصص
-- إنشاء مجلدات فرعية تلقائية:
-  - `converted/` - الصور المعالجة
-  - `skipped/` - الصور المتخطاة
-- حفظ تقرير الدفعة بصيغة JSON من صفحة النتائج
+## Supported formats
 
-### 🎨 واجهة مستخدم احترافية
-- تصميم عصري وسهل الاستخدام
-- دعم كا��ل للغة العربية (RTL)
-- ألوان شركة تكويد الفريدة
-- أنيميشن وانتقالات سلسة
-- واجهة بدون إطارات (Frameless)
+| Format | Read | Compress in original format | Convert to this format |
+| --- | :---: | :---: | :---: |
+| JPEG / JPG | Yes | Yes | Yes |
+| PNG | Yes | Yes | Yes |
+| WebP | Yes | Yes | Yes |
+| AVIF | Yes | Yes | Yes |
+| GIF | Yes | Yes | — |
+| TIFF / TIF | Yes | Yes | — |
 
-### ⚙️ ميزات إضافية
-- إزالة بيانات EXIF (البيانات الوصفية)
-- معالجة متعددة الخيوط للأداء الأفضل
-- استخدام محرك Sharp عالي الأداء
-- تقنية MozJPEG للضغط الأمثل
+Compress Only preserves the input format and writes a separate output. Animated GIF and WebP can retain frames in WebP. Incompatible destinations are reported as file errors. See the [format and processing reference](FEATURES.md).
 
----
+## Build from source
 
-## 🚀 التثبيت والاستخدام
+Install Git and Node.js **24 LTS**, the version used in CI. The package requires Node.js 22.12 or newer.
 
-### متطلبات التشغيل
-- Windows 10 أو أحدث (64-bit)
-- 4 GB RAM (يُنصح بـ 8 GB أو أكثر)
-- 600 MiB مساحة متاحة للتطبيق، إضافة إلى مساحة الصور والمخرجات والملفات المؤقتة
-
-### التثبيت
-1. افتح `Takwed-Image-Compress-Setup-1.0.1.exe` للتثبيت، أو `Takwed-Image-Compress-Portable-1.0.1.exe` للتشغيل المحمول
-2. شغّل الملف واتبع التعليمات
-3. افتح البرنامج من سطح المكتب أو قائمة ابدأ
-
-### الاستخدام
-1. **اختر المجلد**: انقر على "تصفح المجلدات" واختر المجلد الذي يحتوي على الصور
-2. **حدد الصور**: اختر الصور التي تريد معالجتها (أو اختر الكل)
-3. **اضبط الإعدادات**:
-   - نوع العملية (ضغط، تحويل، أو كلاهما)
-   - الصيغة المطلوبة
-   - مستوى الجودة
-   - نمط إعادة التسمية
-4. **ابدأ المعالجة**: انقر على "ابدأ المعالجة الآن"
-5. **شاهد النتائج**: راجع الإحصائيات والملفات المعالجة
-
----
-
-## 🛠️ تقنيات التطوير
-
-### المكتبات الأساسية
-- **Electron** - بناء تطبيقات ديسكتوب
-- **React 18** - واجهة المستخدم
-- **TypeScript** - للكتابة الآمنة
-- **Sharp** - معالجة الصور عالية الأداء
-- **TailwindCSS** - التصميم الحديث
-
-### البنية
-```
-takwed-image-compress/
-├── src/
-│   ├── main/              # Main Process (Electron)
-│   │   ├── index.ts       # Entry point
-│   │   ├── imageProcessor.ts
-│   │   └── fileManager.ts
-│   ├── renderer/          # UI (React)
-│   │   ├── App.tsx
-│   │   ├── components/
-│   │   └── styles/
-│   └── shared/            # Shared types
-├── assets/                # Icons & images
-└── dist/                  # Compiled files
+```powershell
+git clone https://github.com/fawaz404dev/takwed-image-compress.git
+Set-Location takwed-image-compress
+npm ci
+npm run dev
 ```
 
----
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Type-check and compile Electron and the renderer |
+| `npm test` | Run image-processing regression tests |
+| `npm run package:win:noadmin` | Build unsigned Setup and Portable executables in `release/` |
 
-## 📸 لقطات الشاشة
+The app uses Electron, React, TypeScript, Vite, Tailwind CSS, and Sharp. See the [architecture](docs/ARCHITECTURE.md) and [release process](docs/RELEASING.md).
 
-### الواجهة الرئيسية
-*قريباً...*
+## Project links
 
-### شاشة المعالجة
-*قريباً...*
+[FAQ](FAQ.md) · [Changelog](CHANGELOG.md) · [Roadmap](PROJECT_PLAN.md) · [Issues](https://github.com/fawaz404dev/takwed-image-compress/issues) · [Security](SECURITY.md)
 
-### شاشة النتائج
-*قريباً...*
-
----
-
-## 🎯 الصيغ المدعومة
-
-| الصيغة | القراءة | الكتابة | ملاحظات |
-|--------|---------|---------|----------|
-| JPG/JPEG | ✅ | ✅ | ضغط MozJPEG |
-| PNG | ✅ | ✅ | شفافية كاملة |
-| WebP | ✅ | ✅ | مُنصح به للويب |
-| AVIF | ✅ | ✅ | أحدث تقنية |
-| GIF | ✅ | ضغط بنفس الصيغة | يمكن تحويل GIF المتحرك إلى WebP مع الحفاظ على إطاراته |
-| TIFF/TIF | ✅ | ضغط بنفس الصيغة | يتطلب TIFF متعدد الصفحات الاحتفاظ بصيغته |
-| BMP | — | — | حوّله إلى PNG قبل إدخاله |
-
----
-
-## 📞 التواصل والدعم
-
-**شركة تكويد للحلول التقنية**  
-Takwed Technology Solutions
-
-- 🌐 الموقع الإلكتروني: [www.takwed.net](https://www.takwed.net)
-- 📧 البريد الإلكتروني: [info@takwed.net](mailto:info@takwed.net)
-- 📱 الهاتف: [+201111933193](tel:+201111933193)
-- 📍 العنوان: شارع قناة السويس، قسم ثان المنصورة، الدقهلية، مصر
-
----
-
-## 📄 الترخيص
-
-© 2024 Takwed Technology Solutions. جميع الحقوق محفوظة.
-
----
-
-## 🔄 التحديثات
-
-### الإصدار 1.0.0 (نوفمبر 2024)
-- 🎉 الإطلاق الأول
-- ✅ دعم جميع صيغ الصور الرئيسية
-- ✅ معالجة دفعية
-- ✅ إعادة تسمية ذكية
-- ✅ واجهة مستخدم احترافية
-
----
-
-<div align="center">
-
-**صُنع بـ ❤️ في مصر 🇪🇬**
-
-[Takwed Technology Solutions](https://www.takwed.net)
-
-</div>
+Developed by [Takwed Technology Solutions](https://www.takwed.net). The source code is available under the [MIT License](LICENSE).

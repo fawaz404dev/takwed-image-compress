@@ -1,137 +1,27 @@
-# سجل التغييرات | Changelog
+# Changelog
 
-جميع التغييرات المهمة في هذا المشروع سيتم توثيقها في هذا الملف.
+## 1.0.1
 
----
+### Fixed
 
-## [1.0.0] - 2024-11-23
+- Prevent output name collisions and protect existing source files, even when the selected output folder is the input folder.
+- Remove EXIF and GPS when requested and normalize image orientation before encoding.
+- Keep the input format in Compress Only, preserve animated frames in compatible outputs, and report incompatible files.
+- Restore bundled logos, language icons, and the Windows executable and taskbar icon.
 
-### 🎉 الإصدار الأول | First Release
+### Added
 
-#### ✨ الميزات الجديدة | New Features
+- Live progress, cooperative cancellation, localized batch results, retries for failed files, and JSON report export.
+- Resize controls, bounded previews, keyboard-selectable image cards, and Windows Setup and Portable builds.
 
-**معالجة الصور | Image Processing**
-- معالجة دفعية للصور
-- دعم 7 صيغ: JPG, PNG, WebP, AVIF, GIF, TIFF, BMP
-- خيارات ضغط متقدمة (10% - 100%)
-- تحويل بين جميع الصيغ المدعومة
-- محرك Sharp عالي الأداء
+### Repository
 
-**إعادة التسمية | Renaming**
-- 4 أنماط مختلفة للتسمية
-- أسماء عشوائية (UUID)
-- بادئة + ترقيم مخصص
-- تاريخ + ترقيم
-- الاحتفاظ بالاسم الأصلي
+- English documentation and Windows package metadata, with English as the default for new profiles and Arabic available in Settings.
+- A committed npm lockfile, Windows CI, a packaging workflow, and GitHub contribution and security files.
+- Windows system typography, allowing the public source and installers to omit separately licensed font binaries.
 
-**الواجهة | Interface**
-- تصميم عصري وأنيق
-- دعم كامل للعربية (RTL)
-- ألوان شركة تكويد المميزة
-- أنيميشن وتأثيرات احترافية
-- واجهة بدون إطارات
+## 1.0.0
 
-**التقارير | Reports**
-- إحصائيات شاملة ومفصلة
-- نسب الضغط لكل صورة
-- المساحة الموفرة
-- قائمة بالملفات المتخطاة
-- سجل الأخطاء
+- Initial Windows desktop app for batch image compression, conversion, renaming, folder selection, and result summaries.
 
-**الإدارة | Management**
-- إنشاء مجلدات فرعية تلقائية
-- تنظيم الصور المعالجة والمتخطاة
-- اختيار مسار إخراج مخصص
-
-**الأمان | Security**
-- إزالة بيانات EXIF
-- حماية الخصوصية
-- معالجة آمنة للملفات
-
-#### 🛠️ تقني | Technical
-
-**البنية | Architecture**
-- Electron 33 لبناء التطبيق
-- React 18 للواجهة
-- TypeScript للكتابة الآمنة
-- Sharp 0.33 لمعالجة الصور
-- TailwindCSS للتصميم
-
-**الأداء | Performance**
-- معالجة متعددة الخيوط
-- ذاكرة محسّنة
-- سرعة عالية جداً
-
-**الموثوقية | Reliability**
-- معالجة آمنة للأخطاء
-- استقرار عالي
-- حفظ تلقائي للسجلات
-
----
-
-## [قادم] المخطط للإصدارات القادمة | Planned
-
-### [1.1.0] - قريباً | Coming Soon
-
-**تحسينات الأداء | Performance Improvements**
-- 🔲 تسريع معالجة الملفات الكبيرة
-- 🔲 تحسين استهلاك الذاكرة
-- 🔲 معالجة متوازية أفضل
-
-**ميزات جديدة | New Features**
-- 🔲 تغيير حجم الصور (Resize)
-- 🔲 اقتصاص الصور (Crop)
-- 🔲 معاينة قبل/بعد
-- 🔲 حفظ الإعدادات المفضلة (Presets)
-
-**واجهة المستخدم | UI Improvements**
-- 🔲 ثيم داكن/فاتح
-- 🔲 تخصيص الألوان
-- 🔲 اختصارات لوحة المفاتيح
-
-### [1.2.0] - المستقبل | Future
-
-**ميزات متقدمة | Advanced Features**
-- 🔲 علامة مائية (Watermark)
-- 🔲 فلاتر وتأثيرات
-- 🔲 تدوير وقلب الصور
-- 🔲 إضافة حدود وإطارات
-
-**التكامل | Integration**
-- 🔲 Dropbox
-- 🔲 Google Drive
-- 🔲 OneDrive
-
-### [2.0.0] - بعيد المدى | Long Term
-
-**الذكاء الاصطناعي | AI Features**
-- 🔲 تحسين الصور بالذكاء الاصطناعي
-- 🔲 إزالة الخلفية تلقائياً
-- 🔲 تحسين الإضاءة والألوان
-- 🔲 Upscaling ذكي
-
-**الفيديو | Video**
-- 🔲 ضغط فيديو أساسي
-- 🔲 استخراج صور من الفيديو
-- 🔲 تحويل إلى GIF
-- 🔲 تقطيع الفيديو
-
----
-
-## الإصلاحات | Bug Fixes
-
-سيتم تحديث هذا القسم مع كل إصدار جديد.
-
----
-
-## الملاحظات | Notes
-
-- التواريخ قد تتغير حسب جدول التطوير
-- الميزات القادمة قابلة للتعديل بناءً على ملاحظات المستخدمين
-- نرحب بمقترحاتكم على info@takwed.net
-
----
-
-**التطوير:**  
-شركة تكويد للحلول التقنية | Takwed Technology Solutions  
-www.takwed.net
+Planned work and validation targets are listed in the [roadmap](PROJECT_PLAN.md).

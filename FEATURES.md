@@ -1,205 +1,32 @@
-# قائمة المميزات الكاملة | Complete Features List
+# Feature and format reference
 
-## 🎯 المميزات الأساسية | Core Features
+## Format matrix
 
-### 1. معالجة الصور الدفعية | Batch Image Processing
-- ✅ معالجة مئات الصور في وقت واحد
-- ✅ معاينة الصور قبل المعالجة
-- ✅ تحديد انتقائي للصور
-- ✅ عرض معلومات الملف (الحجم، الصيغة، الأبعاد)
+| Input | Accepted extensions | Compress Only | Conversion targets |
+| --- | --- | --- | --- |
+| JPEG | `.jpg`, `.jpeg` | JPEG | JPEG, PNG, WebP, AVIF |
+| PNG | `.png` | PNG | JPEG, PNG, WebP, AVIF |
+| WebP | `.webp` | WebP | JPEG, PNG, WebP, AVIF for still images. WebP for animation. |
+| AVIF | `.avif` | AVIF | JPEG, PNG, WebP, AVIF for supported still images |
+| GIF | `.gif` | GIF | JPEG, PNG, WebP, AVIF for still images. WebP for animation. |
+| TIFF | `.tif`, `.tiff` | TIFF | JPEG, PNG, WebP, AVIF for single-page images |
 
-### 2. الصيغ المدعومة | Supported Formats
-- ✅ JPG/JPEG - ضغط MozJPEG للأداء الأفضل
-- ✅ PNG - دعم كامل للشفافية
-- ✅ WebP - الصيغة المُنصح بها للويب
-- ✅ AVIF - أحدث تقنيات الضغط
-- ✅ GIF - رسوم متحركة
-- ✅ TIFF - للاستخدام الاحترافي
+Extensions are matched case-insensitively. At processing time the decoded format must match the extension. BMP, SVG, HEIC, camera RAW, and video are outside the supported input list. Encoders can reject inputs they cannot preserve, including incompatible multipage destinations or some edits on animated files.
 
-### 3. خيارات المعالجة | Processing Options
+## Encoding and metadata
 
-#### أ) ضغط الصور | Image Compression
-- ✅ مستوى جودة قابل للتخصيص (10% - 100%)
-- ✅ ضغط ذكي يحافظ على الجودة
-- ✅ تقنية MozJPEG للـ JPEG
-- ✅ تحسين تلقائي حسب نوع الصورة
+- JPEG uses MozJPEG and progressive encoding. Transparent pixels are composited onto white.
+- PNG uses lossless, non-paletted encoding. WebP and AVIF expose a quality setting in the applicable operations.
+- GIF and TIFF are available as same-format compression outputs. The TIFF encoder uses LZW.
+- The app applies orientation before encoding. It retains metadata where supported unless removal is selected. File properties and metadata support vary by target.
+- File size can increase during format conversion or an edit. The report shows that increase.
 
-#### ب) تحويل الصيغة | Format Conversion
-- ✅ تحويل بين جميع الصيغ المدعومة
-- ✅ تحويل دفعي سريع
-- ✅ الحفاظ على جودة الصورة
-- ✅ تخطي تلقائي للصور بالصيغة المطلوبة
+## File handling
 
-#### ج) العمليتان معاً | Combined Operations
-- ✅ ضغط + تحويل في عملية واحدة
-- ✅ توفير أقصى مساحة ممكنة
-- ✅ أداء محسّن
+- The app processes one selected folder at a time. The grid requests bounded WebP thumbnails as needed.
+- Existing output files are protected by non-overwriting publication. Names receive numeric suffixes if needed.
+- Skipped copies are tracked separately from newly encoded outputs. The app can preserve skipped files unchanged in a separate folder.
+- Cancellation is cooperative. It may wait for the current encoder to finish, and completed outputs remain available.
+- A failed batch can be retried for individual failed inputs from the results page. A JSON report is available for the current batch.
 
-### 4. إعادة التسمية الذكية | Smart Renaming
-
-#### أنماط التسمية | Naming Patterns
-- ✅ **الاحتفاظ بالاسم الأصلي** - Keep Original Names
-- ✅ **UUID** - أسماء عشوائية فريدة (abc123-def456)
-- ✅ **بادئة + ترقيم** - Prefix + Numbering (image_0001, image_0002)
-- ✅ **تاريخ + ترقيم** - Date + Numbering (20261123_0001)
-
-#### خيارات إضافية | Additional Options
-- ✅ بادئة مخصصة قابلة للتعديل
-- ✅ ترقيم تلقائي متسلسل
-- ✅ تجنب تعارض الأسماء
-
-### 5. إدارة المخرجات | Output Management
-
-#### مسارات الحفظ | Save Locations
-- ✅ اختيار مجلد إخراج مخصص
-- ✅ الحفظ في نفس المجلد
-- ✅ إنشاء مجلدات فرعية تلقائية
-
-#### التنظيم التلقائي | Auto Organization
-- ✅ مجلد `converted/` للصور المعالجة
-- ✅ مجلد `skipped/` للصور المتخطاة
-- ✅ تقارير مفصلة بصيغة JSON
-
-### 6. التقارير والإحصائيات | Reports & Statistics
-
-#### إحصائيات شاملة | Comprehensive Stats
-- ✅ عدد الصور المعالجة
-- ✅ عدد الصور المتخطاة مع الأسباب
-- ✅ عدد الأخطاء إن وجدت
-- ✅ الوقت المستغرق
-- ✅ الحجم الأصلي للملفات
-- ✅ الحجم الجديد
-- ✅ المساحة الموفرة (بايتات + نسبة مئوية)
-- ✅ نسبة الضغط التفصيلية لكل صورة
-
-#### التقارير | Reports
-- ✅ قائمة بجميع الملفات المعالجة
-- ✅ قائمة بالملفات المتخطاة وأسبابها
-- ✅ قائمة بالأخطاء إن وجدت
-
----
-
-## 🎨 واجهة المستخدم | User Interface
-
-### التصميم | Design
-- ✅ واجهة عصرية وأنيقة
-- ✅ ألوان شركة تكويد المميزة (#87c059 - #0984b2)
-- ✅ أنيميشن وانتقالات سلسة
-- ✅ تأثيرات hover وأنيميشن احترافية
-
-### اللغة | Language
-- ✅ دعم كامل للغة العربية (RTL)
-- ✅ خط Tajawal الأنيق
-- ✅ واجهة مصممة للمستخدم العربي
-
-### التفاعل | Interaction
-- ✅ واجهة بدون إطارات (Frameless)
-- ✅ أزرار تحكم نافذة مخصصة
-- ✅ شريط عنوان مع شعار تكويد
-- ✅ شريط جانبي لتتبع المراحل
-
-### المراحل | Stages
-1. **مرحلة الاختيار** - اختيار المجلد والصور
-2. **مرحلة الإعدادات** - ضبط خيارات المعالجة
-3. **مرحلة المعالجة** - شريط تقدم حي
-4. **مرحلة النتائج** - عرض الإحصائيات والتقارير
-
----
-
-## ⚙️ ميزات متقدمة | Advanced Features
-
-### 1. معالجة EXIF | EXIF Processing
-- ✅ إزالة بيانات EXIF الوصفية
-- ✅ تقليل حجم الملف
-- ✅ حماية الخصوصية
-
-### 2. الأداء | Performance
-- ✅ معالجة متعددة الخيوط
-- ✅ محرك Sharp عالي الأداء
-- ✅ ذاكرة مُحسّنة للملفات الكبيرة
-- ✅ معالجة سريعة جداً
-
-### 3. الموثوقية | Reliability
-- ✅ معالجة آمنة للأخطاء
-- ✅ تخطي تلقائي للملفات التالفة
-- ✅ حفظ السجلات للمراجعة
-- ✅ استقرار عالي
-
----
-
-## 🚀 ميزات قادمة | Upcoming Features
-
-### المرحلة الثانية | Phase 2
-- 🔲 تغيير حجم الصور (Resize)
-- 🔲 اقتصاص الصور (Crop)
-- 🔲 تدوير وقلب الصور
-- 🔲 إضافة علامة مائية (Watermark)
-
-### المرحلة الثالثة | Phase 3
-- 🔲 معاينة قبل/بعد
-- 🔲 مقارنة بصرية للجودة
-- 🔲 فلاتر وتأثيرات
-- 🔲ضافة حدود وإطارات
-
-### المرحلة الرابعة | Phase 4
-- 🔲 معالجة فيديو أساسية
-- 🔲 استخراج صور من الفيديو
-- 🔲 تحويل GIF متحرك
-- 🔲 تحسين الصور بالذكاء الاصطناعي
-
-### ميزات إضافية | Additional Features
-- 🔲 حفظ الإعدادات المفضلة (Presets)
-- 🔲 معالجة سحابية (Cloud Processing)
-- 🔲 مزامنة بين الأجهزة
-- 🔲 تكامل مع Dropbox/Google Drive
-- 🔲 واجهة سطر أوامر (CLI)
-- 🔲 ملحقات للمتصفح
-
----
-
-## 📊 مقارنة مع البرامج المنافسة | Comparison
-
-| الميزة | Takwed Image Compress | Program A | Program B |
-|--------|---------------------|-----------|-----------|
-| واجهة عربية كاملة | ✅ | ❌ | ❌ |
-| معالجة دفعية | ✅ | ✅ | ✅ |
-| دعم AVIF | ✅ | ❌ | ✅ |
-| إعادة تسمية ذكية | ✅ | ⚠️ | ❌ |
-| مجاني بالكامل | ✅ | ⚠️ | ❌ |
-| بدون إعلانات | ✅ | ❌ | ❌ |
-| مفتوح المصدر | ✅ | ❌ | ❌ |
-| دعم فني محلي | ✅ | ❌ | ❌ |
-
----
-
-## 💡 حالات الاستخدام | Use Cases
-
-### للمصورين | For Photographers
-- تقليل حجم الصور للمشاركة على السوشيال ميديا
-- تحويل RAW إلى صيغ ويب محسّنة
-- تنظيم الصور بأسماء متسلسلة
-- إزالة بيانات الموقع للخصوصية
-
-### لمطوري الويب | For Web Developers
-- تحسين صور الموقع لسرعة التحميل
-- تحويل إلى WebP/AVIF للأداء الأفضل
-- معالجة دفعية لآلاف الصور
-- توفير bandwidth وتكاليف الاستضافة
-
-### للمصممين | For Designers
-- تحضير الصور للطباعة
-- تحويل بين صيغ مختلفة
-- تقليل حجم ملفات المشاريع
-- تنظيم Assets
-
-### للاستخدام الشخصي | For Personal Use
-- ضغط صور الموبايل لتوفير المساحة
-- تنظيم ألبومات الصور
-- مشاركة الصور بحجم أصغر
-- أرشفة الذكريات
-
----
-
-**تم التطوير بواسطة:**  
-شركة تكويد للحلول التقنية | Takwed Technology Solutions  
-www.takwed.net | info@takwed.net | +201111933193
+For operating instructions, see the [user guide](USER_GUIDE.md).

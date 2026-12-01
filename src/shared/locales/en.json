@@ -136,7 +136,7 @@
     "lightMode": "Light Mode",
     "darkMode": "Dark Mode",
     "systemMode": "System Default",
-    "arabic": "العربية",
+    "arabic": "Arabic",
     "english": "English",
     "general": "General",
     "generalDesc": "General application settings",
@@ -188,6 +188,9 @@
     "back": "Back"
   },
   "window": {
+    "batchInProgress": "An image batch is in progress.",
+    "keepProcessing": "Keep processing",
+    "cancelAndQuit": "Cancel batch and quit",
     "minimize": "Minimize",
     "maximize": "Maximize",
     "restore": "Restore"

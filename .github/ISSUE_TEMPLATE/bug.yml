@@ -1,0 +1,31 @@
+name: Bug report
+description: Report an unexpected result or application failure.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: App and Windows versions
+      description: Include Setup, Portable, or development build, and the Windows version and build number.
+      placeholder: Takwed 1.0.1 Portable on Windows 11 x64
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the operation, input format, output format, and relevant settings.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the error text and, if helpful, a sanitized screenshot or synthetic sample.
+    validations:
+      required: true

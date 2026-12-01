@@ -1,0 +1,54 @@
+name: Windows packages
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-packages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Check the version
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Expected tag v$version, got $env:GITHUB_REF_NAME"
+          }
+      - run: npm ci
+      - run: npm test
+      - run: npm run package:win:noadmin
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $files = @("Takwed-Image-Compress-Portable-$version.exe", "Takwed-Image-Compress-Setup-$version.exe")
+          $files | ForEach-Object {
+            $hash = (Get-FileHash -LiteralPath "release/$_" -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $_"
+          } | Set-Content -LiteralPath 'release/SHA256SUMS.txt' -Encoding ascii
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: takwed-image-compress-windows-x64
+          path: |
+            release/Takwed-Image-Compress-Portable-*.exe
+            release/Takwed-Image-Compress-Setup-*.exe
+            release/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0

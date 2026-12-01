@@ -43,7 +43,7 @@ const AboutPage = ({ onClose }: { onClose: () => void }) => {
     { icon: FaGlobe, label: t('about.website'), value: company?.website, channel: 'website' },
     { icon: FaEnvelope, label: t('about.email'), value: company?.email, channel: 'email' },
     { icon: FaPhone, label: t('about.phone'), value: company?.phone, channel: 'phone' },
-    { icon: FaMapMarkerAlt, label: t('about.address'), value: isRTL ? company?.address : t('about.addressValue'), channel: null },
+    { icon: FaMapMarkerAlt, label: t('about.address'), value: t('about.addressValue'), channel: null },
   ] as const;
 
   return (
@@ -74,7 +74,7 @@ const AboutPage = ({ onClose }: { onClose: () => void }) => {
         <div className="flex flex-col sm:flex-row items-center gap-4 mb-6">
           <TakwedLogoImg isDark={isDark} height={48} />
           <div className="text-center sm:text-start">
-            <h3 className="text-lg font-black">{isRTL ? company?.nameAr : company?.name}</h3>
+            <h3 className="text-lg font-black">{t('app.companyFullName')}</h3>
           </div>
         </div>
 

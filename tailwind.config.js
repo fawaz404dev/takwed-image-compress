@@ -48,8 +48,7 @@ module.exports = {
         'glass-gradient': 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%)',
       },
       fontFamily: {
-        'sans': ['Thmanyah Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-        'display': ['Thmanyah Sans', 'sans-serif'],
+        'sans': ['Segoe UI', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'takwed': '0 10px 40px rgba(135, 192, 89, 0.2)',

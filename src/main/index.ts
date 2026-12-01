@@ -5,12 +5,12 @@ import { pathToFileURL } from 'url';
 import { ImageProcessor } from './imageProcessor';
 import { FileManager } from './fileManager';
 import { CompanyInfo, ProcessOptions, ProcessResult, validRenamePrefix } from '../shared/types';
+import ar from '../shared/locales/ar.json';
+import en from '../shared/locales/en.json';
 
 const appId = 'net.takwed.imagecompress';
 const company: CompanyInfo = {
-  name: 'Takwed Technology Solutions', nameAr: 'شركة تكويد للحلول التقنية',
   website: 'www.takwed.net', email: 'info@takwed.net', phone: '+201111933193',
-  address: 'شارع قناة السويس، قسم ثان المنصورة، الدقهلية، مصر',
 };
 const contactUrls = { website: `https://${company.website}`, email: `mailto:${company.email}`, phone: `tel:${company.phone}` };
 const isDev = process.env.NODE_ENV === 'development' && !app.isPackaged;
@@ -60,11 +60,11 @@ function createWindow() {
     if (confirmingClose) return;
     confirmingClose = true;
     const running = batch;
-    const arabic = app.getLocale().startsWith('ar');
+    const labels = (app.getLocale().startsWith('ar') ? ar : en).window;
     void dialog.showMessageBox(window, {
       type: 'question', cancelId: 0, defaultId: 0,
-      message: arabic ? 'توجد دفعة قيد المعالجة.' : 'An image batch is in progress.',
-      buttons: arabic ? ['متابعة المعالجة', 'إلغاء الدفعة والخروج'] : ['Keep processing', 'Cancel batch and quit'],
+      message: labels.batchInProgress,
+      buttons: [labels.keepProcessing, labels.cancelAndQuit],
     }).then(async ({ response }) => {
       if (response !== 1) return;
       running.controller.abort();

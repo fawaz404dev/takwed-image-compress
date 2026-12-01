@@ -1,7 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
-yarn.lock
 
 # Build output
 dist/
@@ -23,7 +21,12 @@ desktop.ini
 
 # Environment
 .env
-.env.local
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
 
 # Electron
 *.cache

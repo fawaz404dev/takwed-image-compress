@@ -1,7 +1,3 @@
-/**
- * AppIconImg — displays software-logo.png as the app icon everywhere.
- * Falls back to a styled gradient box with ت if image fails.
- */
 import { useState } from 'react';
 import { SoftwareLogo } from '../assets';
 
@@ -18,8 +14,10 @@ const AppIconImg = ({ className = '', size = 36 }: AppIconImgProps) => {
       <div
         className={`flex-shrink-0 rounded-xl flex items-center justify-center bg-takwed-gradient shadow-md ${className}`}
         style={{ width: size, height: size, minWidth: size }}
+        role="img"
+        aria-label="Takwed Image Compress"
       >
-        <span className="text-white font-black" style={{ fontSize: size * 0.45 }}>ت</span>
+        <span className="text-white font-black" style={{ fontSize: size * 0.45 }}>T</span>
       </div>
     );
   }

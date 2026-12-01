@@ -1,7 +1,16 @@
 {
   "name": "takwed-image-compress",
   "version": "1.0.1",
-  "description": "Professional image compression and conversion tool by Takwed Technology Solutions",
+  "description": "Offline batch image compression and conversion for Windows",
+  "private": true,
+  "homepage": "https://github.com/fawaz404dev/takwed-image-compress#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fawaz404dev/takwed-image-compress.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fawaz404dev/takwed-image-compress/issues"
+  },
   "main": "dist/main/index.js",
   "author": {
     "name": "Takwed Technology Solutions",
@@ -20,15 +29,15 @@
     "build:renderer": "tsc -p tsconfig.json && vite build",
     "test": "npm run build:main && node --test test/imageProcessor.test.cjs",
     "make-ico": "node scripts/make-ico.js",
-    "package": "npm run build && electron-builder",
-    "package:win": "npm run build && electron-builder --win --x64",
-    "package:win:noadmin": "npm run build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win --x64 --config.win.signExecutable=false"
+    "package": "npm run package:win",
+    "package:win": "npm run build && electron-builder --win --x64 --publish never",
+    "package:win:noadmin": "npm run build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win --x64 --publish never --config.win.signExecutable=false"
   },
   "dependencies": {
     "i18next": "^27.2.6",
     "react-i18next": "^18.0.3",
     "react-icons": "^5.7.0",
-    "sharp": "0.35.5"
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
@@ -38,7 +47,7 @@
     "autoprefixer": "^10.4.20",
     "concurrently": "^9.1.2",
     "cross-env": "^10.1.0",
-    "electron": "45.4.1",
+    "electron": "45.5.0",
     "electron-builder": "26.18.0",
     "postcss": "^8.4.49",
     "react": "^18.3.1",
@@ -50,8 +59,8 @@
   },
   "build": {
     "appId": "net.takwed.imagecompress",
-    "productName": "برنامج تحسين وتحويل الصور من تكويد",
-    "copyright": "Copyright © 2024 Takwed Technology Solutions - شركة تكويد للحلول التقنية",
+    "productName": "Takwed Image Compress",
+    "copyright": "Copyright © 2024 Takwed Technology Solutions",
     "asar": true,
     "directories": {
       "output": "release",
@@ -102,7 +111,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "برنامج تحسين وتحويل الصور من تكويد",
+      "shortcutName": "Takwed Image Compress",
       "installerIcon": "assets/icon.ico",
       "uninstallerIcon": "assets/icon.ico",
       "installerHeaderIcon": "assets/icon.ico"

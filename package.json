@@ -1,0 +1,111 @@
+{
+  "name": "takwed-image-compress",
+  "version": "1.0.1",
+  "description": "Professional image compression and conversion tool by Takwed Technology Solutions",
+  "main": "dist/main/index.js",
+  "author": {
+    "name": "Takwed Technology Solutions",
+    "email": "info@takwed.net",
+    "url": "https://www.takwed.net"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run build:main && concurrently --kill-others \"npm run dev:renderer\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
+    "dev:renderer": "vite",
+    "build": "npm run build:main && npm run build:renderer",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "tsc -p tsconfig.json && vite build",
+    "test": "npm run build:main && node --test test/imageProcessor.test.cjs",
+    "make-ico": "node scripts/make-ico.js",
+    "package": "npm run build && electron-builder",
+    "package:win": "npm run build && electron-builder --win --x64",
+    "package:win:noadmin": "npm run build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win --x64 --config.win.signExecutable=false"
+  },
+  "dependencies": {
+    "i18next": "^27.2.6",
+    "react-i18next": "^18.0.3",
+    "react-icons": "^5.7.0",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "cross-env": "^10.1.0",
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "wait-on": "^8.0.5"
+  },
+  "build": {
+    "appId": "net.takwed.imagecompress",
+    "productName": "برنامج تحسين وتحويل الصور من تكويد",
+    "copyright": "Copyright © 2024 Takwed Technology Solutions - شركة تكويد للحلول التقنية",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/icon-256.png",
+        "to": "assets/window-icon.png"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "artifactName": "Takwed-Image-Compress-Portable-${version}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "Takwed-Image-Compress-Setup-${version}.${ext}",
+      "differentialPackage": false,
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "برنامج تحسين وتحويل الصور من تكويد",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico"
+    }
+  }
+}

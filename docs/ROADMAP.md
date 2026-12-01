@@ -1,6 +1,6 @@
 # Project roadmap
 
-Takwed Image Compress focuses on local, predictable batch image processing for Windows. The [feature reference](FEATURES.md) describes what the current code supports.
+See the [features](../README.md#features) for current behavior and the [historical audit](archive/HISTORICAL_AUDIT.md) for findings from the original 1.0.0 build.
 
 ## Next priorities
 

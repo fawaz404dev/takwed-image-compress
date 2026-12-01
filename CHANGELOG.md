@@ -24,4 +24,4 @@
 
 - Initial Windows desktop app for batch image compression, conversion, renaming, folder selection, and result summaries.
 
-Planned work and validation targets are listed in the [roadmap](PROJECT_PLAN.md).
+Planned work and validation targets are listed in the [roadmap](docs/ROADMAP.md).

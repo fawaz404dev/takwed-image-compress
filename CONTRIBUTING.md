@@ -27,4 +27,4 @@ Tests use synthetic fixtures. Avoid committing personal images, real location me
 
 Search [existing issues](https://github.com/fawaz404dev/takwed-image-compress/issues) first. Include the steps, expected and actual results, app version, Windows version, and whether the app came from Setup, Portable, or a development build. Use [private reporting](SECURITY.md) for security issues.
 
-See [architecture](docs/ARCHITECTURE.md) for source layout and [releasing](docs/RELEASING.md) for Windows packaging.
+See the [application architecture](README.md#architecture-and-repository-layout) for source layout and the [release guide](docs/RELEASING.md) for Windows packaging.

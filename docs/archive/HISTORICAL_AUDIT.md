@@ -1,6 +1,6 @@
 # Historical audit of Takwed Image Compress 1.0.0
 
-The November 24, 2026 audit assessed the Windows x64 source and unpacked build that preceded 1.0.1. It found three release blockers in the original build: an existing source could be overwritten, multiple successful results could refer to one output file, and the metadata removal option could retain location data. The assessments below describe that historical build. See the [1.0.1 changelog](../CHANGELOG.md#101) and [current format reference](../FEATURES.md) for the updated behavior.
+The November 24, 2026 audit assessed the Windows x64 source and unpacked build that preceded 1.0.1. It found three release blockers in the original build: an existing source could be overwritten, multiple successful results could refer to one output file, and the metadata removal option could retain location data. The assessments below describe that historical build. See the [1.0.1 changelog](../../CHANGELOG.md#101) and [current format reference](../../README.md#format-compatibility) for the updated behavior.
 
 ## Method and coverage
 
@@ -84,4 +84,4 @@ The matrix crossed eight input extensions with four output formats. Additional t
 
 ## Remaining validation
 
-The audit did not complete the native folder-picker-to-results workflow as an uninterrupted manual session. Clean Windows 10 and 11 machines, native installer and uninstall, multiple DPI scales, network drives, cloud-synced folders, disk exhaustion, and broader codec matrices remain important verification targets. See the [project roadmap](../PROJECT_PLAN.md).
+The audit did not complete the native folder-picker-to-results workflow as an uninterrupted manual session. Clean Windows 10 and 11 machines, native installer and uninstall, multiple DPI scales, network drives, cloud-synced folders, disk exhaustion, and broader codec matrices remain important verification targets. See the [project roadmap](../ROADMAP.md).

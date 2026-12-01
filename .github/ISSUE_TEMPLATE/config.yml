@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: User guide and troubleshooting
-    url: https://github.com/fawaz404dev/takwed-image-compress/blob/main/SUPPORT.md
-    about: Find answers before opening a support issue.
+  - name: Documentation and troubleshooting
+    url: https://github.com/fawaz404dev/takwed-image-compress#troubleshooting-and-support
+    about: Find common fixes and see what details to include in an issue.
   - name: Private security reporting
     url: https://github.com/fawaz404dev/takwed-image-compress/blob/main/SECURITY.md
     about: Report a security concern using the instructions in the security policy.

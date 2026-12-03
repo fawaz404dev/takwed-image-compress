@@ -34,7 +34,7 @@
     "package:win:noadmin": "npm run build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win --x64 --publish never --config.win.signExecutable=false"
   },
   "dependencies": {
-    "i18next": "^27.2.6",
+    "i18next": "^27.2.10",
     "react-i18next": "^18.0.3",
     "react-icons": "^5.7.0",
     "sharp": "0.35.6"
